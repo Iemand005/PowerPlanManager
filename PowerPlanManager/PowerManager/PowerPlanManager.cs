@@ -14,9 +14,9 @@ namespace PowerPlanManager
 
         private const string PowerRegistryPath = @"SYSTEM\CurrentControlSet\Control\Power";
 
-        public List<PowerGroup> GetPowerOptions()
+        public List<PowerItem> GetPowerOptions()
         {
-            List<PowerGroup> options = new List<PowerGroup>();
+            List<PowerItem> options = new List<PowerItem>();
 
             RegistryKey power = Registry.LocalMachine.OpenSubKey(PowerRegistryPath);
 

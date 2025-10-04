@@ -20,15 +20,16 @@ namespace PowerPlanManager
     /// </summary>
     public partial class MainWindow : Window
     {
+
         public MainWindow()
         {
             InitializeComponent();
 
             PowerManager ppm = new PowerManager();
 
-            List<PowerGroup> options = ppm.GetPowerOptions();
+            List<PowerItem> options = ppm.GetPowerOptions();
 
-            PowerGroups.ItemsSource = options;
+            PowerItemTree.ItemsSource = options;
         }
     }
 }

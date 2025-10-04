@@ -7,13 +7,18 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <ListView Name="PowerGroups">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" Width="200"/>
-                    <GridViewColumn Header="Description" DisplayMemberBinding="{Binding Description}" Width="400"/>
-                </GridView>
-            </ListView.View>
-        </ListView>
+        <TreeView Name="PowerItemTree">
+            <TreeView.Resources>
+                <!-- PowerOption Template -->
+                <DataTemplate DataType="{x:Type local:PowerOption}">
+                    <CheckBox IsChecked="{Binding IsEnabled}" Content="{Binding Name}"/>
+                </DataTemplate>
+
+                <!-- PowerGroup Template -->
+                <HierarchicalDataTemplate DataType="{x:Type local:PowerGroup}" ItemsSource="{Binding PowerOptions}">
+                    <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                </HierarchicalDataTemplate>
+            </TreeView.Resources>
+        </TreeView>
     </Grid>
 </Window>

@@ -9,11 +9,11 @@ namespace PowerPlanManager
 {
     internal class PowerOption : PowerItem
     {
-        public int Attributes
+        public int? Attributes
         {
             get
             {
-                return (int)SettingKey.GetValue("Attributes");
+                return (int?)SettingKey.GetValue("Attributes");
             }
             set
             {
@@ -21,6 +21,18 @@ namespace PowerPlanManager
                 {
                     SettingKey.SetValue("Attributes", value, RegistryValueKind.DWord);
                 }
+            }
+        }
+
+        public bool IsEnabled
+        {
+            get
+            {
+                return (Attributes & 2) == 2;
+            }
+            set
+            {
+                Attributes = value ? Attributes | 2 : Attributes & ~2;
             }
         }
 

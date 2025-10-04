@@ -30,15 +30,23 @@ namespace PowerPlanManager
 
         internal string ParseString(object value)
         {
-            if (value != null && value is string stringValue) { 
-                string[] items = stringValue.Split(';');
-                if (items.Length > 1)
-                    return items[1];
-                else
+            try
+            {
+                if (value != null && value is string stringValue)
                 {
-                    items = stringValue.Split(',');
-                    return items.Length > 2 ? items[2] : $"{items[0]},{items[1]}";
+                    string[] items = stringValue.Split(';');
+                    if (items.Length > 1)
+                        return items[1];
+                    else
+                    {
+                        items = stringValue.Split(',');
+                        return items.Length == 1 ? items[0] : items.Length > 2 ? items[2] : $"{items[0]},{items[1]}";
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                Console.Write("Ai caramba", ex.Message);
             }
             return "";
         }
